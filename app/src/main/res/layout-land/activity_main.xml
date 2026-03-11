@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/black">
+
+    <!-- Display -->
+    <TextView
+        android:id="@+id/tvDisplay"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="0"
+        android:textSize="32sp"
+        android:gravity="end"
+        android:padding="16dp"
+        android:textColor="@color/white"
+        android:background="@color/black"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"/>
+
+    <!-- History -->
+    <ListView
+        android:id="@+id/lvHistory"
+        android:layout_width="0dp"
+        android:layout_height="120dp"
+        android:background="@color/white"
+        app:layout_constraintTop_toBottomOf="@id/tvDisplay"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"/>
+
+    <!-- Button Grid -->
+    <GridLayout
+        android:id="@+id/gridLayout"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:columnCount="4"
+        android:rowCount="5"
+        app:layout_constraintTop_toBottomOf="@id/lvHistory"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent">
+
+        <!-- Row 1 -->
+        <Button android:id="@+id/btn7" android:text="7"
+            android:layout_width="0dp" android:layout_height="0dp"
+            android:layout_columnWeight="1" android:layout_rowWeight="1" android:layout_margin="4dp"/>
+        <Button android:id="@+id/btn8" android:text="8"
+            android:layout_width="0dp" android:layout_height="0dp"
+            android:layout_columnWeight="1" android:layout_rowWeight="1" android:layout_margin="4dp"/>
+        <Button android:id="@+id/btn9" android:text="9"
+            android:layout_width="0dp" android:layout_height="0dp"
+            android:layout_columnWeight="1" android:layout_rowWeight="1" android:layout_margin="4dp"/>
+        <Button android:id="@+id/btnDiv" android:text="÷"
+            android:layout_width="0dp" android:layout_height="0dp"
+            android:layout_columnWeight="1" android:layout_rowWeight="1" android:layout_margin="4dp"/>
+
+        <!-- Row 2 -->
+        <Button android:id="@+id/btn4" android:text="4"
+            android:layout_width="0dp" android:layout_height="0dp"
+            android:layout_columnWeight="1" android:layout_rowWeight="1" android:layout_margin="4dp"/>
+        <Button android:id="@+id/btn5" android:text="5"
+            android:layout_width="0dp" android:layout_height="0dp"
+            android:layout_columnWeight="1" android:layout_rowWeight="1" android:layout_margin="4dp"/>
+        <Button android:id="@+id/btn6" android:text="6"
+            android:layout_width="0dp" android:layout_height="0dp"
+            android:layout_columnWeight="1" android:layout_rowWeight="1" android:layout_margin="4dp"/>
+        <Button android:id="@+id/btnMul" android:text="×"
+            android:layout_width="0dp" android:layout_height="0dp"
+            android:layout_columnWeight="1" android:layout_rowWeight="1" android:layout_margin="4dp"/>
+
+        <!-- Row 3 -->
+        <Button android:id="@+id/btn1" android:text="1"
+            android:layout_width="0dp" android:layout_height="0dp"
+            android:layout_columnWeight="1" android:layout_rowWeight="1" android:layout_margin="4dp"/>
+        <Button android:id="@+id/btn2" android:text="2"
+            android:layout_width="0dp" android:layout_height="0dp"
+            android:layout_columnWeight="1" android:layout_rowWeight="1" android:layout_margin="4dp"/>
+        <Button android:id="@+id/btn3" android:text="3"
+            android:layout_width="0dp" android:layout_height="0dp"
+            android:layout_columnWeight="1" android:layout_rowWeight="1" android:layout_margin="4dp"/>
+        <Button android:id="@+id/btnSub" android:text="−"
+            android:layout_width="0dp" android:layout_height="0dp"
+            android:layout_columnWeight="1" android:layout_rowWeight="1" android:layout_margin="4dp"/>
+
+        <!-- Row 4 -->
+        <Button android:id="@+id/btn0" android:text="0"
+            android:layout_width="0dp" android:layout_height="0dp"
+            android:layout_columnWeight="1" android:layout_rowWeight="1" android:layout_margin="4dp"/>
+        <Button android:id="@+id/btnDot" android:text="."
+            android:layout_width="0dp" android:layout_height="0dp"
+            android:layout_columnWeight="1" android:layout_rowWeight="1" android:layout_margin="4dp"/>
+        <Button android:id="@+id/btnPow" android:text="^"
+            android:layout_width="0dp" android:layout_height="0dp"
+            android:layout_columnWeight="1" android:layout_rowWeight="1" android:layout_margin="4dp"/>
+        <Button android:id="@+id/btnAdd" android:text="+"
+            android:layout_width="0dp" android:layout_height="0dp"
+            android:layout_columnWeight="1" android:layout_rowWeight="1" android:layout_margin="4dp"/>
+
+        <!-- Row 5 -->
+        <Button android:id="@+id/btnClear" android:text="AC"
+            android:layout_width="0dp" android:layout_height="0dp"
+            android:layout_columnWeight="1" android:layout_rowWeight="1" android:layout_margin="4dp"/>
+        <Button android:id="@+id/btnBackspace" android:text="⌫"
+            android:layout_width="0dp" android:layout_height="0dp"
+            android:layout_columnWeight="1" android:layout_rowWeight="1" android:layout_margin="4dp"/>
+        <Button android:id="@+id/btnPercent" android:text="%"
+            android:layout_width="0dp" android:layout_height="0dp"
+            android:layout_columnWeight="1" android:layout_rowWeight="1" android:layout_margin="4dp"/>
+        <Button android:id="@+id/btnEqual" android:text="="
+            android:layout_width="0dp" android:layout_height="0dp"
+            android:layout_columnWeight="1" android:layout_rowWeight="1" android:layout_margin="4dp"/>
+    </GridLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
