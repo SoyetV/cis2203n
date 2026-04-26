@@ -1,0 +1,77 @@
+    COMPOUND INTEREST CALCULATOR - Android App
+    Mobile Development Project
+
+
+PROBLEM DESCRIPTION:
+--------------------
+This application solves the common financial need of computing
+compound interest on an investment or loan over a specified
+time period. Compound interest is the interest calculated on
+both the initial principal and the accumulated interest from
+previous periods. Understanding compound interest is essential
+for personal finance, investments, savings accounts, and loans.
+
+The formula used:
+  A = P (1 + r/n)^(nt)
+
+Where:
+  A = Final amount (principal + interest)
+  P = Principal (initial investment)
+  r = Annual interest rate (as a decimal)
+  n = Number of compounding periods per year
+  t = Time in years
+
+FEATURES INCLUDED:
+------------------
+1. PRINCIPAL INPUT
+   - Users enter the starting principal amount in Philippine Peso (₱)
+   - Validated to ensure it is a positive number
+
+2. ANNUAL INTEREST RATE INPUT
+   - Users enter the annual interest rate as a percentage (e.g., 5 for 5%)
+   - Validated for positive numeric input
+
+3. COMPOUNDING FREQUENCY SELECTION
+   - Spinner/dropdown to select how often interest is compounded:
+       • Annually      (n = 1)
+       • Semi-Annually (n = 2)
+       • Quarterly     (n = 4)
+       • Monthly       (n = 12)
+       • Daily         (n = 365)
+
+4. TIME PERIOD INPUT
+   - Users enter the duration of the investment/loan
+   - Supports both Years and Months via a RadioGroup toggle
+
+5. CALCULATE BUTTON
+   - Triggers computation using the compound interest formula
+   - Input validation with user-friendly error messages via TextInputLayout
+
+6. RESULTS DISPLAY
+   - Total Amount (A): Final value after interest
+   - Total Interest Earned: A - P
+   - Starting Principal: Echoed back for reference
+   - Effective Annual Rate (EAR): accounts for compounding frequency
+   - All results formatted with two decimal places and ₱ currency symbol
+
+7. CLEAR / RESET BUTTON
+   - Resets all input fields and clears the result display
+   - Shows a Toast confirmation message
+
+8. INPUT VALIDATION
+   - Checks for empty fields
+   - Ensures all numeric values are positive
+   - Shows inline error messages on each TextInputLayout field
+
+9. EFFECTIVE ANNUAL RATE (EAR)
+   - Displays the true annual rate accounting for compounding:
+       EAR = (1 + r/n)^n - 1
+
+10. SMOOTH UI ANIMATION
+    - Results card fades in with an alpha animation when computed
+
+REFERENCE:
+
+Based on the Compound Interest Calculator at:
+https://www.calculatorsoup.com/calculators/financial/compound-interest-calculator.php
+
