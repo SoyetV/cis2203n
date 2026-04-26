@@ -1,0 +1,87 @@
+============================================================
+  STUDENT CALCULATOR — Midterm Android App (Kotlin)
+  CS Mobile Development
+============================================================
+
+PROBLEM DESCRIPTION:
+--------------------
+This application is a two-screen Android app for students.
+The first screen (LoginActivity) prompts the user to enter
+their Student ID before proceeding. The second screen
+(CalculatorActivity) presents a fully functional integer
+calculator with the four basic arithmetic operations:
+addition, subtraction, multiplication, and division.
+
+The app also handles screen rotation gracefully by saving
+and restoring state using onSaveInstanceState / onCreate.
+
+============================================================
+  BLANK ANSWERS
+============================================================
+
+BLANK 1 — AndroidManifest.xml
+  android:name=".LoginActivity"
+  LoginActivity must be declared as the LAUNCHER activity
+  (the entry point of the app). The original had a blank
+  where the activity name was missing.
+
+BLANK 2 — LoginActivity (Intent target)
+  Java:    Intent(LoginActivity.this, CalculatorActivity.class)
+  Kotlin:  Intent(this, CalculatorActivity::class.java)
+  This constructs an explicit intent that navigates from
+  LoginActivity to CalculatorActivity.
+
+BLANK 3 — LoginActivity (start the activity)
+  Java:    startActivity(intent)
+  Kotlin:  startActivity(intent)
+  This launches the CalculatorActivity with the intent.
+
+BLANK 4 — CalculatorActivity.onSaveInstanceState
+  Java:    outState.putString(KEY_INPUT, currentInput)
+  Kotlin:  outState.putString(KEY_INPUT, currentInput)
+  This saves the user's current input string so it survives
+  screen rotation. Without it, the display resets to "0"
+  whenever the device is rotated.
+
+BLANK 5 — LoginActivity.onCreate
+  Java:    super.onCreate(savedInstanceState)
+  Kotlin:  super.onCreate(savedInstanceState)
+  This calls the parent class onCreate(), which is required
+  to properly initialize the Activity lifecycle.
+
+============================================================
+  BUGS FIXED FROM THE ORIGINAL JAVA VERSION
+============================================================
+
+1. LoginActivity had setContentView(R.layout.activity_calculator)
+   — should be setContentView(R.layout.activity_login).
+
+2. activity_login.xml had android:orientation="horizontal"
+   — fixed to "vertical" so the EditText and Button stack
+   correctly top-to-bottom.
+
+3. The division button displayed "?" in the original garbled
+   layout — corrected to "÷". Similarly "×" is used for multiply.
+
+4. CalculatorActivity.calculateResult() used == for String
+   comparison in Java (op=="+" etc.) which is unreliable.
+   In Kotlin this is fixed using a when expression, which
+   uses structural equality by default.
+
+============================================================
+  KEY KOTLIN CONVERSIONS FROM JAVA
+============================================================
+
+| Java                            | Kotlin                         |
+|---------------------------------|--------------------------------|
+| public class Foo extends Bar    | class Foo : Bar()              |
+| private EditText etId;          | private lateinit var etId: ... |
+| @Override void onCreate(...)    | override fun onCreate(...)     |
+| new Intent(this, Foo.class)     | Intent(this, Foo::class.java)  |
+| new View.OnClickListener(){...} | { v -> ... } lambda            |
+| if (str.isEmpty())              | if (str.isEmpty())             |
+| (long) result                   | result.toLong()                |
+| static final String KEY = "k"   | companion object { const val } |
+| for (int id : buttonIds)        | for (id in buttonIds)          |
+
+============================================================
